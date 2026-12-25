@@ -1,19 +1,20 @@
 name: OpenFOAM v1912
-# Runs the three coarse cases to the end and compares them with the values of the report.
+# Runs all seven steady cases of the report to the end and compares the results with results/steady_runs.csv.
+# The unsteady run continues from the coarse case bli2_mid.
 on:
   push:
-    paths: ["cases/bli2_*/**", "scripts/**", "run/**", "results/**", ".github/workflows/openfoam.yml"]
+    paths: ["cases/**", "scripts/**", "run/**", "results/**", ".github/workflows/openfoam.yml"]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  coarse-mesh:
+  steady:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        case: [bli2_low, bli2_mid, bli2_hi]
+        case: [bli2_low, bli2_mid, bli2_hi, fine_low, fine_mid, fine_hi, fine_sa_mid]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,12 +24,10 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq openfoam > /dev/null
-          dpkg -s openfoam | grep Version
           pip install -q -r requirements.txt
       - name: Run ${{ matrix.case }}
         run: |
           time ./run/run_steady.sh ${{ matrix.case }} || { tail -40 cases/${{ matrix.case }}/log.*; exit 1; }
-          tail -3 cases/${{ matrix.case }}/log.simpleFoam
       - name: Compare with the report
         run: |
           python scripts/post.py cases/${{ matrix.case }} ${{ matrix.case }}
@@ -41,3 +40,32 @@ jobs:
           path: |
             rep_*.png
             rep_*.json
+  unsteady:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFOAM v1912 from the Ubuntu archive
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq openfoam > /dev/null
+          pip install -q -r requirements.txt
+      - name: Run bli2_mid, then continue it in time
+        run: |
+          ./run/run_steady.sh bli2_mid
+          time ./run/run_urans.sh bli2_mid bli2_mid_urans || { tail -40 cases/bli2_mid_urans/log.*; exit 1; }
+      - name: Mass flow and recovery against time
+        run: |
+          python scripts/urans_post.py cases/bli2_mid_urans
+          python scripts/urans_fig.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bli2_mid_urans
+          path: |
+            rep_*.png
+            rep_*.json
+            urans_series.txt
