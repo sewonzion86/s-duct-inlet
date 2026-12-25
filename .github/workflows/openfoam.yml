@@ -1,0 +1,43 @@
+name: OpenFOAM v1912
+# Runs the three coarse cases to the end and compares them with the values of the report.
+on:
+  push:
+    paths: ["cases/bli2_*/**", "scripts/**", "run/**", "results/**", ".github/workflows/openfoam.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  coarse-mesh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [bli2_low, bli2_mid, bli2_hi]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFOAM v1912 from the Ubuntu archive
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq openfoam > /dev/null
+          dpkg -s openfoam | grep Version
+          pip install -q -r requirements.txt
+      - name: Run ${{ matrix.case }}
+        run: |
+          time ./run/run_steady.sh ${{ matrix.case }} || { tail -40 cases/${{ matrix.case }}/log.*; exit 1; }
+          tail -3 cases/${{ matrix.case }}/log.simpleFoam
+      - name: Compare with the report
+        run: |
+          python scripts/post.py cases/${{ matrix.case }} ${{ matrix.case }}
+          python scripts/compare.py rep_${{ matrix.case }}.json | tee -a "$GITHUB_STEP_SUMMARY"
+          exit ${PIPESTATUS[0]}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.case }}
+          path: |
+            rep_*.png
+            rep_*.json

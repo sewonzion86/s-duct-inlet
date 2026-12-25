@@ -1,0 +1,6 @@
+FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
+application pimpleFoam;
+startFrom startTime; startTime 0; stopAt endTime; endTime 0.2;
+deltaT 1e-4; adjustTimeStep yes; maxCo 6.0; maxDeltaT 3e-4;
+writeControl adjustableRunTime; writeInterval 0.005; purgeWrite 0;
+writeFormat ascii; writePrecision 8; timeFormat general; timePrecision 6; runTimeModifiable true;

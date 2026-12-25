@@ -1,0 +1,8 @@
+case,mesh,turbulence_model,engine_face_pressure_m2_s2,mass_flow_kg_s_m,volume_flow_m2_s,mass_flow_ratio,pressure_recovery,distortion_dc60,lowest_axial_speed_m_s
+bli2_hi,coarse,k-omega SST,650,2.152,1.7568,0.5856,0.8075,0.363,1.75
+bli2_mid,coarse,k-omega SST,300,2.846,2.3233,0.7744,0.8180,0.336,11.33
+bli2_low,coarse,k-omega SST,-50,3.370,2.7506,0.9169,0.8035,0.310,15.32
+fine_hi,fine,k-omega SST,650,2.120,1.7304,0.5768,0.7959,0.374,0.04
+fine_mid,fine,k-omega SST,300,2.809,2.2932,0.7644,0.8035,0.365,0.39
+fine_low,fine,k-omega SST,-50,3.334,2.7213,0.9071,0.7881,0.345,0.65
+fine_sa_mid,fine,Spalart-Allmaras,300,2.762,2.2545,0.7515,0.7783,0.356,0.52

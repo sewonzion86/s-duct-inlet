@@ -1,0 +1,58 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      nuTilda;
+}
+
+dimensions      [0 2 -1 0 0 0 0];
+
+internalField   uniform 7.500000000000001e-05;
+
+boundaryField
+{
+    inlet
+    {
+        type fixedValue;
+        value uniform 7.500000000000001e-05;
+    }
+    outlet
+    {
+        type inletOutlet;
+        inletValue uniform 7.500000000000001e-05;
+        value uniform 7.500000000000001e-05;
+    }
+    aip
+    {
+        type zeroGradient;
+    }
+    plate
+    {
+        type fixedValue;
+        value uniform 0;
+    }
+    cowl
+    {
+        type fixedValue;
+        value uniform 0;
+    }
+    ductLower
+    {
+        type fixedValue;
+        value uniform 0;
+    }
+    ductUpper
+    {
+        type fixedValue;
+        value uniform 0;
+    }
+    top
+    {
+        type symmetryPlane;
+    }
+    frontAndBack
+    {
+        type empty;
+    }
+}
