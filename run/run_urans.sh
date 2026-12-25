@@ -9,7 +9,7 @@ U=${2:?urans case}
 T=$(ls cases/$S | grep -E '^[0-9.]+$' | sort -g | tail -1)
 mkdir -p cases/$U/constant cases/$U/0
 cp -r cases/$S/constant/polyMesh cases/$U/constant/
-for f in $(ls cases/$S/$T); do cp cases/$S/$T/$f cases/$U/0/$f; done
+find "cases/$S/$T" -maxdepth 1 -type f -exec cp {} "cases/$U/0/" \;
 cd cases/$U
 decomposePar > log.decompose 2>&1
 mpirun --allow-run-as-root -np $NP pimpleFoam -parallel > log.pimpleFoam 2>&1
