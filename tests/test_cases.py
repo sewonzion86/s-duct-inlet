@@ -1,4 +1,3 @@
-"""Checks that need no OpenFOAM: the generators rebuild the stored cases, and the results are consistent."""
 import csv
 import subprocess
 import sys
@@ -21,7 +20,7 @@ def test_generator_rebuilds_the_stored_case(tmp_path, script, case, arguments):
     files = [p.relative_to(tmp_path / case) for p in (tmp_path / case).rglob("*") if p.is_file()]
     assert len(files) >= 9
     for f in files:
-        if f.name != "controlDict":                       # the generator adds monitors that the long runs did not need
+        if f.name != "controlDict":
             assert (tmp_path / case / f).read_text() == (ROOT / "cases" / case / f).read_text(), f
 
 

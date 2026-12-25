@@ -1,4 +1,3 @@
-"""Compare a new run with the values of the report:  python scripts/compare.py rep_bli2_mid.json [more files]"""
 import csv
 import json
 import sys

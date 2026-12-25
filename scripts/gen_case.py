@@ -1,7 +1,3 @@
-"""Coarse mesh of the report (33,200 cells). Writes a complete case.
-
-    python scripts/gen_case.py <folder> 1 <pressure at the engine face>
-"""
 import os, sys
 
 CASE = sys.argv[1] if len(sys.argv) > 1 else "bli_duct"

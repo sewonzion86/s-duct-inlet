@@ -1,9 +1,3 @@
-"""Mass flow, recovery and distortion of one steady run, with a figure.
-
-    python scripts/post.py cases/bli2_mid bli2_mid "Coarse mesh, back-pressure +300"
-
-Writes rep_<tag>.png and rep_<tag>.json into the current folder. Needs numpy, matplotlib and meshio.
-"""
 import glob, re, sys, json
 import numpy as np
 import meshio

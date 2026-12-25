@@ -1,4 +1,3 @@
-"""Mass flow and recovery against time for the unsteady run:  python scripts/urans_post.py cases/bli2_mid_urans"""
 import glob, re, sys, json
 import numpy as np
 import meshio

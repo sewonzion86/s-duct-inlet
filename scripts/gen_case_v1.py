@@ -1,4 +1,3 @@
-"""First version of the domain, with the ceiling at 0.5 m. It wrote cases/bli_duct."""
 import os, sys
 
 CASE = sys.argv[1] if len(sys.argv) > 1 else "bli_duct"

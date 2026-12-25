@@ -1,6 +1,4 @@
 name: OpenFOAM v1912
-# Runs all seven steady cases of the report to the end and compares the results with results/steady_runs.csv.
-# The unsteady run continues from the coarse case bli2_mid.
 on:
   push:
     paths: ["cases/**", "scripts/**", "run/**", "results/**", ".github/workflows/openfoam.yml"]

@@ -1,8 +1,3 @@
-"""Fine mesh of the report (71,190 cells) or any other first cell height. Writes a complete case.
-
-    python scripts/gen_case2.py <folder> <scale> <pressure at the engine face> <first cell in mm> <cells per half height> <outer cells> <sst|sa>
-    python scripts/gen_case2.py cases/fine_mid 1.5 300 0.012 30 54 sst
-"""
 import os, sys
 
 CASE = sys.argv[1] if len(sys.argv) > 1 else "bli_duct"

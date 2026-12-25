@@ -1,4 +1,3 @@
-"""Mean and fluctuating speed of the unsteady run. Run urans_post.py first."""
 import glob,re,numpy as np,meshio,json
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
