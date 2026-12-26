@@ -72,7 +72,7 @@ python scripts/compare.py rep_fine_mid.json
 ## Limits
 
 - A real S-duct is three-dimensional. Its bends create swirl that this model cannot show.
-- The run in time gives a recovery of 0.88. That leaves almost no room for friction, so I report it but do not use it.
+- The run in time gives a recovery of 0.88 in the report and 0.90 when it runs again on GitHub, at a slightly lower mass flow. Both leave almost no room for friction, so I report them but do not use them.
 - The next step is a three-dimensional, compressible calculation.
 
 ---
